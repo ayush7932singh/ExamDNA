@@ -2,6 +2,7 @@ services:
   - type: web
     name: examdna-backend
     runtime: docker
+    plan: free
     rootDir: examdna-backend/backend
     envVars:
       - key: SPRING_DATASOURCE_URL
@@ -22,6 +23,7 @@ services:
   - type: web
     name: examdna-ai
     runtime: python
+    plan: free
     rootDir: examdna-ai
     buildCommand: "pip install -r requirements.txt"
     startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
