@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: examdna-backend
+    runtime: java
+    rootDir: examdna-backend/backend
+    buildCommand: "./mvnw clean package -DskipTests"
+    startCommand: "java -jar target/*.jar"
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: SPRING_DATASOURCE_DRIVER_CLASS_NAME
+        value: org.postgresql.Driver
+      - key: SPRING_JPA_HIBERNATE_DDL_AUTO
+        value: update
+      - key: JWT_SECRET
+        value: examdna-super-secret-key-2026-minimum-256-bits
+      - key: JWT_EXPIRATION
+        value: 86400000
+
+  - type: web
+    name: examdna-ai
+    runtime: python
+    rootDir: examdna-ai
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
