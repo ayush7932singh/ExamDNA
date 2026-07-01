@@ -9,7 +9,8 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import api from '../api'
 
 const aiApi = async (endpoint, body) => {
-  const res = await fetch(`http://localhost:8001${endpoint}`, {
+  const AI_URL = import.meta.env.VITE_AI_URL || 'http://localhost:8001'
+  const res = await fetch(`${AI_URL}${endpoint}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
